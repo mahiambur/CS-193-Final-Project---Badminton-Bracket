@@ -7,29 +7,43 @@ public class Main {
         
         String answer = IO.readln("How many players: \n");
         //System.out.print("How many players? ");
-        int n = Integer.parseInt(answer.trim());
+        int numPlayers = Integer.parseInt(answer.trim());
+
+        ArrayList<Player> players = new ArrayList<>();
+
+        for(int i = 0; i < numPlayers; i++) {
+            String name = IO.readln("Enter Player " + (i+1) + " name: \n");
+            int rating = Integer.parseInt(IO.readln("Enter Player " + (i+1) + " UBR rating: \n"));
+
+            Player player = new Player(name, rating);
+            players.add(player);
+        }
+        Collections.shuffle(players);   
+        Collections.sort(players); 
+        ArrayList<Player> backwards = (ArrayList<Player>) players.clone();
+
+        Collections.sort(backwards, Collections.reverseOrder());
 
         //the size of the bracket needs to be even, the easiest way is to pick the next closest
         int size = 1;
-        while (size < n) size *= 2;
+        while (size < numPlayers) size *= 2;
 
-        // fill even slots first, then odd ones
-        // take the first half, put those in the even spots, take the second half into the odd ones
-        // always more odds than evens, therefore the non inclusive comparison
-        // leftover spots are left null so that players can automatically advance
-        String[] first = new String[size];
-        for (int i = 0; i < n; i++) {
-            int pos = 0;
-            if(i < size/2) {
-                pos = i*2;
-            } else {
-                pos = (i - size / 2) * 2 + 1;
-            }
-            first[pos] = IO.readln("Player " + (i+1) + ": \n").trim();
+        for(int i = 0; i < size - players.size(); i++) {
+            backwards.add(0,null);
         }
 
-        // build each round players facing a null space move straight on
-        // players facing each other will result in an empty space (TBD)
+        String[] first = new String[size];
+
+        for(int i = 0; i < size/2; i++) {
+            first[i *2] = players.get(i).getName();
+            if(backwards.get(i) == null) {
+                first[i * 2 + 1] = null;
+            } else {
+                first[i * 2 +1] = backwards.get(i).getName();
+            }
+
+        }
+        
         ArrayList<String[]> rounds = new ArrayList<>();
         rounds.add(first);
         String[] previous = first;

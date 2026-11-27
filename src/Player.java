@@ -18,11 +18,11 @@ public class Player implements Comparable<Object>{
         if(o instanceof Player) {
             Player other = (Player)o;
             if (this.UBR > other.getRating()) {
-                return 1;
-            } else if(this.UBR < other.getRating()){
                 return -1;
+            } else if(this.UBR < other.getRating()){
+                return 1;
             } else {
-                return 0;
+                return -1;
             }
         }
         return 0;
