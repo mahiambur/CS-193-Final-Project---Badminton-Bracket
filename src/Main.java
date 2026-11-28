@@ -1,5 +1,6 @@
+import java.io.*;
 import java.util.*;
-//import java.lang.*;
+
 
 
 public class Main {
@@ -61,10 +62,31 @@ public class Main {
             previous = next;
         }
 
-        printBracket(rounds);
+        String bracket = printBracket(rounds);
+
+        IO.println();
+        IO.println(bracket);
+
+        String fileMake = IO.readln("Do you want to save this bracket to a file? (y/n): \n");
+        if(("y").equals(fileMake.toLowerCase().trim())) {
+            String filePath = IO.readln("Enter a valid filePath: \n");
+            try {
+                PrintWriter pw = new PrintWriter(new FileOutputStream(filePath), true);
+                pw.println(bracket);
+                pw.close();
+            } catch (IOException e) {
+                IO.println("Invalid File Type");
+            } catch (Exception e) {
+                IO.println("Something went wrong");
+                e.printStackTrace();
+            }
+        }
     }
 
-    static void printBracket(ArrayList<String[]> rounds) {
+    public static String printBracket(ArrayList<String[]> rounds) {
+
+        StringBuilder builder = new StringBuilder();
+
         int size = rounds.get(0).length;
         int width = 3;
         for (String playerthing : rounds.get(0)) if (playerthing != null) width = Math.max(width, playerthing.length());
@@ -115,7 +137,8 @@ public class Main {
             }
         }
 
-        IO.println();
-        for (char[] row : grid) IO.println(new String(row).stripTrailing());
+        //IO.println();
+        for (char[] row : grid) builder.append(new String(row).stripTrailing()).append("\n");
+        return builder.toString();
     }
 }
