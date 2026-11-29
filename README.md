@@ -13,6 +13,10 @@
 * Brackets are always made up of an even number of players, so odd players will include empty auto advance slots
 * Bracket gets printed onto terminal and system prompts user if they want to save the bracket to a file
 
+## Demo
+- **[Video Walkthrough Link](https://youtu.be/ywSUbi9N3Aw)**
+
+
 ## Setup and Running
 
 Install Java JDK 25 or newer and Git (any version)
