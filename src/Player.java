@@ -1,3 +1,4 @@
+//Stores information about each individual player
 public class Player implements Comparable<Object>{
     private String name;
     private int UBR;
@@ -13,6 +14,7 @@ public class Player implements Comparable<Object>{
     public int getRating() {
         return this.UBR;
     }
+    //compares Player objects with their UBR ratings
     @Override
     public int compareTo(Object o) {
         if(o instanceof Player) {
