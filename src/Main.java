@@ -7,7 +7,6 @@ public class Main {
     public static void main(String[] args) {
         
         String answer = IO.readln("How many players: \n");
-        //System.out.print("How many players? ");
         int numPlayers = Integer.parseInt(answer.trim());
 
         ArrayList<Player> players = new ArrayList<>();
@@ -137,7 +136,6 @@ public class Main {
             }
         }
 
-        //IO.println();
         for (char[] row : grid) builder.append(new String(row).stripTrailing()).append("\n");
         return builder.toString();
     }
