@@ -75,7 +75,6 @@ Information about players can be taken in through a CSV file instead of the term
 Add the brackets to a file and let the user download the file
 
 ### Tech Stack: 
-Java - familiar with it from using it in class
-JSON file - to store internal records
-Libraries and tools: Java’s built-in Arrays, ArrayLists, and the java.io library
-Data Sources: N/A; users manually input information; nothing is gathered from outside
+- Java - familiar with it from using it in class
+- Libraries and tools: Java’s built-in Arrays, ArrayLists, and the java.io library
+- Data Sources: N/A; users manually input information; nothing is gathered from outside
