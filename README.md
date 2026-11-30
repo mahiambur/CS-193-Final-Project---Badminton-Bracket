@@ -33,7 +33,7 @@ Run these commands to clone the repo on your local machine, compile the program,
 git clone https://github.com/mahiambur/CS-193-Final-Project---Badminton-Bracket.git bracket
 cd bracket/src
 javac Main.java Player.java
-java Main.java
+java Main
 ```
 
 
